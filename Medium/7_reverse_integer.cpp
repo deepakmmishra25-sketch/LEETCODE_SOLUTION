@@ -1,4 +1,4 @@
-// BEST APPROACH( TIME COMPLEXITY : O(n) , SPACE COMPLEXITY : O(n) ) ;
+// BRUTE FORCE APPROACH( TIME COMPLEXITY : O(n) , SPACE COMPLEXITY : O(n) ) ;
 #include<bits/stdc++.h>
 using namespace std ;
 
@@ -48,3 +48,30 @@ int main()
   int result = s.reverseDigits(x);
   cout<<"RESULT = "<<result;
 }
+
+
+// BEST APPROCH ( TIME COMPLEXITY : O(n) ; SPACE COMPLEXITY : O(1) )
+
+class solution 
+{
+    public:
+    int reverseDigits( int x )
+    {
+        int result = 0 ;
+        while( x != 0 )
+        {
+            int reminder = x % 10 ;
+            if( result > ( INT_MAX / 10 ) )
+            {
+                return 0 ;
+            }
+            else if( result < ( INT_MIN / 10 ) )
+            {
+                return 0 ;
+            }
+            result = result*10 + reminder ;
+            x /= 10 ;
+        }
+        return result ;
+    }
+};
